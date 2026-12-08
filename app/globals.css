@@ -1,26 +1,184 @@
 @import "tailwindcss";
+@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/playfair-display";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Main palette */
+  --color-page: #f3f3f1;
+  --color-text: #191b1c;
+  --color-muted: #5f6870;
+  --color-muted-soft: #737a80;
+  --color-accent: #345c7d;
+  --color-border: rgba(25, 27, 28, 0.1);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Global layout & padding parameters */
+  --container-max: 100%;
+  --page-px: 1.25rem;
+  --section-py: clamp(1.75rem, 3.2vw, 2.5rem);
+  --page-pt: 4.75rem;
+  --page-pb: 2.5rem;
+
+  /* Typography */
+  --font-body:
+    "Noto Sans Variable", "DM Sans", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --font-display:
+    "Playfair Display Variable", "Playfair Display", Georgia, Cambria,
+    "Times New Roman", serif;
+
+  font-family: var(--font-body);
+  background: var(--color-page);
+  color: var(--color-text);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 640px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --page-px: 5vw;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 768px) {
+  :root {
+    --page-px: 8vw;
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-page);
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: clip;
+    background: var(--color-page);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  main {
+    display: block;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  ::selection {
+    background: rgba(52, 92, 125, 0.2);
+    color: var(--color-text);
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(52, 92, 125, 0.7);
+    outline-offset: 3px;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  span,
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  img[loading="lazy"] {
+    color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--page-px);
+  }
+
+  .section-space {
+    padding-block: var(--section-py);
+  }
+
+  .page-space {
+    padding-top: var(--page-pt);
+    padding-bottom: var(--page-pb);
+  }
+}
+
+.all-letters {
+  display: inline-block;
+}
+
+.encrypted {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
 }

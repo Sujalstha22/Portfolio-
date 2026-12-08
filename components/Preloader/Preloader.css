@@ -1,0 +1,165 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #f3f3f1;
+}
+
+/* =========================
+   Aurora
+========================= */
+
+.aurora-wrapper {
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+
+  transform-origin: center;
+
+  will-change: transform;
+
+  pointer-events: none;
+}
+
+.aurora-wrapper .soft-aurora-container {
+  width: 100%;
+  height: 100%;
+}
+
+.aurora-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+
+  transform: scale(1.3);
+}
+
+/* =========================
+   Text
+========================= */
+
+.loader-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  z-index: 10;
+
+  user-select: none;
+}
+
+.loader-title {
+  display: flex;
+
+  gap: 4px;
+
+  margin: 0;
+
+  font-family: var(--font-display, "Playfair Display", serif);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 600;
+
+  color: #191b1c;
+
+  letter-spacing: 0.04em;
+}
+
+.loader-title span {
+  display: inline-block;
+}
+
+.loader-subtitle {
+  margin-top: 18px;
+
+  color: rgba(25, 27, 28, 0.65);
+
+  font-family: var(--font-body, "Noto Sans", sans-serif);
+
+  font-size: 0.75rem;
+
+  letter-spacing: 0.55em;
+
+  text-transform: uppercase;
+}
+
+.loader-progress {
+  margin-top: 40px;
+
+  color: #191b1c;
+
+  font-family: var(--font-body, "Noto Sans", sans-serif);
+
+  font-size: 1.1rem;
+
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+}
+
+/* =========================
+   Progress Bar
+========================= */
+
+.progress-track {
+  width: 240px;
+
+  height: 2px;
+
+  margin-top: 18px;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+
+  background: rgba(16, 16, 16, 0.12);
+}
+
+.progress-fill {
+  width: 0;
+
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: #191b1c;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .loader-title {
+    font-size: 2.7rem;
+
+    gap: 2px;
+  }
+
+  .loader-subtitle {
+    font-size: 0.65rem;
+
+    letter-spacing: 0.42em;
+  }
+
+  .progress-track {
+    width: 180px;
+  }
+
+  .aurora-wrapper {
+    width: 210px;
+    height: 210px;
+  }
+}
